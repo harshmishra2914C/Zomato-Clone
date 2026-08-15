@@ -1,10 +1,15 @@
 const Sequelize = require("sequelize");
 
 const db = new Sequelize(
-  "mysql://root:QNxdBdvIdtEGOgxaIWCCGvJWNcPfFIgc@tokaido.proxy.rlwy.net:12125/railway",
+  process.env.DB_NAME,
+  process.env.DB_USER,
+  process.env.DB_PASSWORD,
   {
-  logging: false,
-  },
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    dialect: "mysql",
+    logging: false,
+  }
 );
 
 module.exports = db;
