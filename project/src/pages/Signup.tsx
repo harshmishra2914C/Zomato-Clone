@@ -27,7 +27,7 @@ function Signup({ onAuth }: SignupProps) {
      }
 
    try {
-     const response = await fetch('https://zomato-clone-production-2958.up.railway.app/api/users/signup', {
+     const response = await fetch('https://zomato-clone-backend-nx0j.onrender.com/api/users/signup', {
          method: 'POST',
          body: formData,
      });

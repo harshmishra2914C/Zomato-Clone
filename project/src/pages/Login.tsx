@@ -14,7 +14,7 @@ function Login({ onAuth }: { onAuth: (user: any, token: string) => void }) {
          password,
      };
      try {
-       const response = await fetch('https://zomato-clone-production-2958.up.railway.app/api/users/login', {
+       const response = await fetch('https://zomato-clone-backend-nx0j.onrender.com/api/users/login', {
            method: 'POST',
            headers: {
                'Content-Type': 'application/json',

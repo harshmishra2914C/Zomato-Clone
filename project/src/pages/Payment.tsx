@@ -33,7 +33,7 @@ interface PaymentLocationState {
   address?: string;
 }
 
-const API_URL = 'https://zomato-clone-production-2958.up.railway.app/api';
+const API_URL = 'https://zomato-clone-backend-nx0j.onrender.com/api';
 
 export default function Payment() {
   const { clearCart } = useApp();
