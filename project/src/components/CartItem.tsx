@@ -1,4 +1,4 @@
-import { Plus, Minus, Trash2, Leaf } from 'lucide-react';
+import { Minus, Plus, Trash2 } from 'lucide-react';
 import { CartItem as CartItemType, useApp } from '../context/AppContext';
 
 interface CartItemProps {
@@ -9,45 +9,49 @@ export default function CartItem({ item }: CartItemProps) {
   const { updateQuantity, removeFromCart } = useApp();
 
   return (
-    <div className="flex items-center gap-4 bg-white rounded-xl p-4 shadow-sm">
-      <img
-        src={item.menuItem.image}
-        alt={item.menuItem.name}
-        className="w-20 h-20 object-cover rounded-lg"
-      />
-      <div className="flex-1">
-        <div className="flex items-center gap-2">
-          <span className={`w-4 h-4 border-2 rounded flex items-center justify-center ${item.menuItem.isVeg ? 'border-green-600' : 'border-red-600'}`}>
-            {item.menuItem.isVeg && <Leaf className="w-2 h-2 text-green-600" />}
-          </span>
-          <h4 className="font-semibold text-gray-900">{item.menuItem.name}</h4>
-        </div>
-        <p className="text-gray-500 text-sm mt-1">{item.restaurantName}</p>
-        <p className="font-bold text-red-500 mt-1">₹{item.menuItem.price}</p>
+    <div className="flex items-center gap-3 py-3 border-b border-gray-100 last:border-0 group">
+      {/* Image */}
+      <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 shadow-sm">
+        <img
+          src={item.menuItem.image}
+          alt={item.menuItem.name}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+        />
       </div>
-      <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2 border border-gray-200 rounded-lg">
-          <button
-            onClick={() => updateQuantity(item.menuItem.id, item.quantity - 1)}
-            className="p-1.5 hover:bg-gray-100 rounded-l-lg transition-colors"
-          >
-            <Minus className="w-4 h-4 text-gray-600" />
-          </button>
-          <span className="px-3 font-semibold">{item.quantity}</span>
-          <button
-            onClick={() => updateQuantity(item.menuItem.id, item.quantity + 1)}
-            className="p-1.5 hover:bg-gray-100 rounded-r-lg transition-colors"
-          >
-            <Plus className="w-4 h-4 text-gray-600" />
-          </button>
-        </div>
+
+      {/* Info */}
+      <div className="flex-1 min-w-0">
+        <h4 className="font-semibold text-gray-900 text-sm truncate">{item.menuItem.name}</h4>
+        <p className="text-gray-500 text-xs mt-0.5">₹{item.menuItem.price} each</p>
+        <p className="text-red-500 font-bold text-sm mt-0.5">
+          ₹{(item.menuItem.price * item.quantity).toFixed(0)}
+        </p>
+      </div>
+
+      {/* Quantity Stepper */}
+      <div className="flex items-center gap-1">
         <button
-          onClick={() => removeFromCart(item.menuItem.id)}
-          className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+          onClick={() => updateQuantity(item.menuItem.id, item.quantity - 1)}
+          className="w-8 h-8 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition-all duration-200"
         >
-          <Trash2 className="w-5 h-5" />
+          <Minus className="w-3.5 h-3.5" />
+        </button>
+        <span className="w-8 text-center font-bold text-gray-900 text-sm">{item.quantity}</span>
+        <button
+          onClick={() => updateQuantity(item.menuItem.id, item.quantity + 1)}
+          className="w-8 h-8 rounded-lg bg-green-50 text-green-600 hover:bg-green-500 hover:text-white flex items-center justify-center transition-all duration-200"
+        >
+          <Plus className="w-3.5 h-3.5" />
         </button>
       </div>
+
+      {/* Delete */}
+      <button
+        onClick={() => removeFromCart(item.menuItem.id)}
+        className="w-8 h-8 rounded-lg bg-gray-100 text-gray-400 hover:bg-red-100 hover:text-red-500 flex items-center justify-center transition-all duration-200 ml-1"
+      >
+        <Trash2 className="w-3.5 h-3.5" />
+      </button>
     </div>
   );
 }
